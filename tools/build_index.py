@@ -17,7 +17,9 @@ Output (sorted by id, stable):
   {"format": 1, "generated": "<UTC time>", "categories": [{"tag", "name", "count", "icon_url"}, ...] (vocabulary
    order, only tags with items), "banner": {"title", "text"}, "items": [{<the listing>, "summary": ..., "description":
    <Markdown>, "description_plain": <the same as plain text, for screens that draw no Markdown>, "icon_url": ...,
-   "screenshot_urls": [...], "resolved": [{"tag", "published", "asset", "url", "size", "sha256"}, ...]}, ...]}
+   "screenshot_urls": [...], "resolved": [{"tag", "published", "asset", "url", "size", "sha256"}, ...] (the approved
+   release(s), as format 1 always had them), "versions": [{"tag", "published", "assets": [{"asset", "url", "size",
+   "sha256"}]}, ...] (every approved release, newest first; older clients ignore it)}, ...]}
 """
 from __future__ import annotations
 
@@ -121,24 +123,78 @@ def github(url: str):
         return json.load(r) if "api.github.com" in url else r.read()
 
 
-def resolve(listing: dict) -> list:
+def releases_all(repo: str) -> list:
+    """every published (not draft, not pre-release) release of a repo, newest first (the API's order, all pages)"""
+    out, page = [], 1
+    while True:
+        batch = github(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}")
+        out += [r for r in batch if not r.get("draft") and not r.get("prerelease")]
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+# SHA-256s already in the previous index.json, by (url, size): every older release's files are not downloaded again
+HASHES: dict = {}
+
+
+def load_hashes(path: str) -> None:
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    for item in old.get("items", []):
+        for r in item.get("resolved", []):
+            HASHES[(r["url"], r["size"])] = r["sha256"]
+        for v in item.get("versions", []):
+            for a in v.get("assets", []):
+                HASHES[(a["url"], a["size"])] = a["sha256"]
+
+
+def asset_entry(a: dict) -> dict:
+    key = (a["browser_download_url"], a.get("size"))
+    if key in HASHES:
+        size, sha = a["size"], HASHES[key]
+    else:
+        data = github(a["browser_download_url"])
+        size, sha = len(data), hashlib.sha256(data).hexdigest()
+        HASHES[(a["browser_download_url"], size)] = sha
+    return {"asset": a["name"], "url": a["browser_download_url"], "size": size, "sha256": sha}
+
+
+def resolve(listing: dict) -> tuple[list, list]:
+    """(resolved, versions). resolved = the approved release(s) as format 1 always had them ("latest" = only the newest
+    release), one entry per matching asset -- what every Catalogue build reads. versions = EVERY approved release (for
+    "latest": all published releases), newest first: [{"tag", "published", "assets": [{"asset", "url", "size",
+    "sha256"}]}]; older clients ignore the unknown field. A release without a matching asset is skipped in versions."""
     repo = listing["source"]["repo"]
     pattern = re.compile(listing["source"].get("asset", r"\.sisx?$"))
     if listing["releases"] == "latest":
-        rels = [github(f"https://api.github.com/repos/{repo}/releases/latest")]
+        latest = github(f"https://api.github.com/repos/{repo}/releases/latest")
+        rels = [latest]
+        try:
+            every = releases_all(repo)
+        except (urllib.error.HTTPError, ValueError):
+            every = [latest]
+        if not any(r.get("tag_name") == latest.get("tag_name") for r in every):
+            every.insert(0, latest)
     else:
         rels = [github(f"https://api.github.com/repos/{repo}/releases/tags/{t}") for t in listing["releases"]]
+        every = rels
     out = []
     for rel in rels:
         assets = [a for a in rel.get("assets", []) if pattern.search(a["name"])]
         if not assets:
             raise Invalid(f"{listing['id']}: release {rel.get('tag_name')} has no asset matching {pattern.pattern}")
         for a in assets:
-            data = github(a["browser_download_url"])
-            out.append({"tag": rel["tag_name"], "published": rel.get("published_at"), "asset": a["name"],
-                        "url": a["browser_download_url"], "size": len(data),
-                        "sha256": hashlib.sha256(data).hexdigest()})
-    return out
+            out.append({"tag": rel["tag_name"], "published": rel.get("published_at"), **asset_entry(a)})
+    versions = []
+    for rel in sorted(every, key=lambda r: r.get("published_at") or "", reverse=True):
+        assets = [a for a in rel.get("assets", []) if pattern.search(a["name"])]
+        if assets:
+            versions.append({"tag": rel["tag_name"], "published": rel.get("published_at"),
+                             "assets": [asset_entry(a) for a in assets]})
+    return out, versions
 
 
 def author_text(listing: dict, resolved: list) -> tuple[str, str]:
@@ -227,6 +283,7 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args()
     schema = json.load(open(SCHEMA, encoding="utf-8"))
+    load_hashes(a.out)
     items, errors = [], []
     for lid in sorted(os.listdir(LISTINGS)) if os.path.isdir(LISTINGS) else []:
         if not os.path.isdir(os.path.join(LISTINGS, lid)):
@@ -239,7 +296,7 @@ def main() -> int:
             item["screenshot_urls"] = [url(f) for f in item.get("screenshots", [])]
             if not a.offline:
                 try:
-                    item["resolved"] = resolve(item)
+                    item["resolved"], item["versions"] = resolve(item)
                     item["summary"], description = author_text(item, item["resolved"])
                     if description:
                         item["description"] = description

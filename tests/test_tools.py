@@ -225,3 +225,48 @@ class Categories(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResolveTest(unittest.TestCase):
+    """resolve(): "resolved" stays the latest release (format 1), "versions" lists every release, newest first"""
+    REL = lambda tag, day, name="hello.sis": {   # noqa: E731
+        "tag_name": tag, "published_at": f"2026-11-{day:02d}T00:00:00Z", "draft": False, "prerelease": False,
+        "assets": [{"name": name, "size": 5, "browser_download_url": f"https://dl/{tag}/{name}"},
+                   {"name": "notes.txt", "size": 1, "browser_download_url": f"https://dl/{tag}/notes.txt"}]}
+
+    def run_resolve(self, releases, listing_releases="latest"):
+        api = "https://api.github.com/repos/someone/hello/releases"
+        rels = releases
+
+        def github(url):
+            if url == api + "/latest":
+                return rels[0]
+            if url.startswith(api + "?"):
+                return rels if "page=1" in url else []
+            if url.startswith(api + "/tags/"):
+                return next(r for r in rels if r["tag_name"] == url.rsplit("/", 1)[1])
+            if url.startswith("https://dl/"):
+                return b"12345"
+            raise AssertionError(url)
+        old, build_index.github = build_index.github, github
+        build_index.HASHES.clear()
+        try:
+            return build_index.resolve({"id": "hello", "source": {"repo": "someone/hello"}, "releases": listing_releases})
+        finally:
+            build_index.github = old
+
+    def test_all_versions(self):
+        R = ResolveTest.REL
+        rels = [R("v1.2", 12), R("v1.0", 10), dict(R("v1.1b", 11), prerelease=True), R("v0.9", 9, "readme.md")]
+        resolved, versions = self.run_resolve(rels)
+        self.assertEqual([r["tag"] for r in resolved], ["v1.2"])
+        self.assertEqual(set(resolved[0]), {"tag", "published", "asset", "url", "size", "sha256"})
+        self.assertEqual([v["tag"] for v in versions], ["v1.2", "v1.0"])   # no pre-release, no release without a SIS
+        self.assertEqual(versions[1]["assets"][0]["url"], "https://dl/v1.0/hello.sis")
+        self.assertEqual(versions[1]["assets"][0]["sha256"], build_index.hashlib.sha256(b"12345").hexdigest())
+
+    def test_pinned_tags(self):
+        R = ResolveTest.REL
+        resolved, versions = self.run_resolve([R("v1.2", 12), R("v1.0", 10)], ["v1.0", "v1.2"])
+        self.assertEqual([r["tag"] for r in resolved], ["v1.0", "v1.2"])
+        self.assertEqual([v["tag"] for v in versions], ["v1.2", "v1.0"])
