@@ -19,7 +19,8 @@ Output (sorted by id, stable):
    <Markdown>, "description_plain": <the same as plain text, for screens that draw no Markdown>, "icon_url": ...,
    "screenshot_urls": [...], "resolved": [{"tag", "published", "asset", "url", "size", "sha256"}, ...] (the approved
    release(s), as format 1 always had them), "versions": [{"tag", "published", "assets": [{"asset", "url", "size",
-   "sha256"}]}, ...] (every approved release, newest first; older clients ignore it)}, ...]}
+   "sha256", "uid"}]}, ...] (every approved release, newest first; older clients ignore it)}, ...]}. "uid" (on resolved and
+   versions entries) is the SIS package UID, "0x%08x": the device finds the installed version in its SIS registry by it
 """
 from __future__ import annotations
 
@@ -144,22 +145,34 @@ def load_hashes(path: str) -> None:
     except (OSError, ValueError):
         return
     for item in old.get("items", []):
-        for r in item.get("resolved", []):
-            HASHES[(r["url"], r["size"])] = r["sha256"]
+        entries = list(item.get("resolved", []))
         for v in item.get("versions", []):
-            for a in v.get("assets", []):
-                HASHES[(a["url"], a["size"])] = a["sha256"]
+            entries += v.get("assets", [])
+        for e in entries:
+            if "uid" in e:   # (an entry from before the uid was recorded is downloaded once more)
+                HASHES[(e["url"], e["size"])] = (e["sha256"], e["uid"])
 
 
 def asset_entry(a: dict) -> dict:
     key = (a["browser_download_url"], a.get("size"))
     if key in HASHES:
-        size, sha = a["size"], HASHES[key]
+        size, (sha, uid) = a["size"], HASHES[key]
     else:
         data = github(a["browser_download_url"])
-        size, sha = len(data), hashlib.sha256(data).hexdigest()
-        HASHES[(a["browser_download_url"], size)] = sha
-    return {"asset": a["name"], "url": a["browser_download_url"], "size": size, "sha256": sha}
+        size, sha, uid = len(data), hashlib.sha256(data).hexdigest(), sis_uid(data)
+        HASHES[(a["browser_download_url"], size)] = (sha, uid)
+    out = {"asset": a["name"], "url": a["browser_download_url"], "size": size, "sha256": sha}
+    if uid:
+        out["uid"] = uid
+    return out
+
+
+def sis_uid(data: bytes) -> str:
+    """the package UID of a SIS file (its header's UID3, "0x%08x"), the key of the device's SIS registry, or "" when the
+    file is no SIS (UID1 0x10201A7A)"""
+    if len(data) < 16 or int.from_bytes(data[0:4], "little") != 0x10201A7A:
+        return ""
+    return "0x%08x" % int.from_bytes(data[8:12], "little")
 
 
 def resolve(listing: dict) -> tuple[list, list]:

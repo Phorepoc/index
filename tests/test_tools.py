@@ -229,6 +229,7 @@ if __name__ == "__main__":
 
 class ResolveTest(unittest.TestCase):
     """resolve(): "resolved" stays the latest release (format 1), "versions" lists every release, newest first"""
+    SIS = (0x10201A7A).to_bytes(4, "little") + bytes(4) + (0xE70157FA).to_bytes(4, "little") + bytes(8)
     REL = lambda tag, day, name="hello.sis": {   # noqa: E731
         "tag_name": tag, "published_at": f"2026-11-{day:02d}T00:00:00Z", "draft": False, "prerelease": False,
         "assets": [{"name": name, "size": 5, "browser_download_url": f"https://dl/{tag}/{name}"},
@@ -246,7 +247,7 @@ class ResolveTest(unittest.TestCase):
             if url.startswith(api + "/tags/"):
                 return next(r for r in rels if r["tag_name"] == url.rsplit("/", 1)[1])
             if url.startswith("https://dl/"):
-                return b"12345"
+                return self.SIS
             raise AssertionError(url)
         old, build_index.github = build_index.github, github
         build_index.HASHES.clear()
@@ -260,10 +261,11 @@ class ResolveTest(unittest.TestCase):
         rels = [R("v1.2", 12), R("v1.0", 10), dict(R("v1.1b", 11), prerelease=True), R("v0.9", 9, "readme.md")]
         resolved, versions = self.run_resolve(rels)
         self.assertEqual([r["tag"] for r in resolved], ["v1.2"])
-        self.assertEqual(set(resolved[0]), {"tag", "published", "asset", "url", "size", "sha256"})
+        self.assertEqual(set(resolved[0]), {"tag", "published", "asset", "url", "size", "sha256", "uid"})
+        self.assertEqual(resolved[0]["uid"], "0xe70157fa")
         self.assertEqual([v["tag"] for v in versions], ["v1.2", "v1.0"])   # no pre-release, no release without a SIS
         self.assertEqual(versions[1]["assets"][0]["url"], "https://dl/v1.0/hello.sis")
-        self.assertEqual(versions[1]["assets"][0]["sha256"], build_index.hashlib.sha256(b"12345").hexdigest())
+        self.assertEqual(versions[1]["assets"][0]["sha256"], build_index.hashlib.sha256(self.SIS).hexdigest())
 
     def test_pinned_tags(self):
         R = ResolveTest.REL
