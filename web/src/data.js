@@ -50,7 +50,12 @@ function makeApps() {
     })
     const packages = builds.map((b) => {
       const r = [...(b.resolved || [])].sort((x, y) => time(y) - time(x))[0]
-      return r && { arch: archOf(b), listing: b.id, needsPlatsecHack: !!b.compatibility.needs_platsec_hack, ...r }
+      if (!r) return null
+      // every version of this architecture's package, newest first (index "versions"; an older index has only resolved)
+      const versions = (b.versions && b.versions.length ? b.versions : [{ tag: r.tag, published: r.published, assets: [r] }])
+        .filter((v) => v.assets && v.assets.length)
+        .map((v) => ({ tag: v.tag, published: v.published, ...v.assets[0], latest: v.tag === r.tag }))
+      return { arch: archOf(b), listing: b.id, needsPlatsecHack: !!b.compatibility.needs_platsec_hack, ...r, versions }
     }).filter(Boolean)
     apps.push({
       id, name: first.name, summary: first.summary, description: first.description, category: first.category,

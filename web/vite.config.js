@@ -14,6 +14,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   base: '/index/',
   plugins: [vue(), quasar({ runMode: isSsrBuild ? 'ssr-server' : 'ssr-client' })],
   resolve: { alias: { '@index': indexJson } },
-  ssr: { noExternal: ['quasar'] },
+  ssr: { noExternal: ['quasar', '@etesian-design/vue', '@etesian-design/tokens'] },
   build: { outDir: 'dist', emptyOutDir: true },
 }))
