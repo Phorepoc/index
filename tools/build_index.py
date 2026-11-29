@@ -139,11 +139,20 @@ def releases_all(repo: str) -> list:
 HASHES: dict = {}
 
 
-def load_hashes(path: str) -> None:
+def load_hashes(path: str, offline: bool = False) -> None:
+    """the previous index: the --out file when it exists (a local rerun), else the published one (publish.yml starts
+    from an empty site/, so without it every run would download every release's files again)"""
     try:
         old = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError):
-        return
+        if offline:
+            return
+        try:
+            req = urllib.request.Request(f"{BASE}/index.json", headers={"User-Agent": "phorepoc-index"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                old = json.load(r)
+        except (OSError, ValueError):
+            return   # (no published index yet: every file is downloaded once)
     for item in old.get("items", []):
         entries = list(item.get("resolved", []))
         for v in item.get("versions", []):
@@ -296,7 +305,7 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args()
     schema = json.load(open(SCHEMA, encoding="utf-8"))
-    load_hashes(a.out)
+    load_hashes(a.out, a.offline)
     items, errors = [], []
     for lid in sorted(os.listdir(LISTINGS)) if os.path.isdir(LISTINGS) else []:
         if not os.path.isdir(os.path.join(LISTINGS, lid)):

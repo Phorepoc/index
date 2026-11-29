@@ -272,3 +272,28 @@ class ResolveTest(unittest.TestCase):
         resolved, versions = self.run_resolve([R("v1.2", 12), R("v1.0", 10)], ["v1.0", "v1.2"])
         self.assertEqual([r["tag"] for r in resolved], ["v1.0", "v1.2"])
         self.assertEqual([v["tag"] for v in versions], ["v1.2", "v1.0"])
+
+    def test_hashes_from_the_published_index(self):
+        """publish.yml starts from an empty site/: the previous hashes come from the published index.json"""
+        old_index = {"items": [{"resolved": [{"url": "https://dl/v1.0/hello.sis", "size": 5, "sha256": "ab", "uid": "0x1"}],
+                                "versions": [{"assets": [{"url": "https://dl/v0.9/hello.sis", "size": 5, "sha256": "cd",
+                                                          "uid": "0x2"}]}]}]}
+        seen = []
+
+        def urlopen(req, timeout=None):
+            seen.append(req.full_url)
+            self.assertNotIn("Authorization", req.headers)
+            return io.BytesIO(json.dumps(old_index).encode())
+        old, build_index.urllib.request.urlopen = build_index.urllib.request.urlopen, urlopen
+        build_index.HASHES.clear()
+        try:
+            build_index.load_hashes(os.path.join(tempfile.gettempdir(), "no-such-index.json"))
+            self.assertEqual(seen, [build_index.BASE + "/index.json"])
+            self.assertEqual(build_index.HASHES[("https://dl/v0.9/hello.sis", 5)], ("cd", "0x2"))
+            build_index.HASHES.clear()
+            seen.clear()
+            build_index.load_hashes(os.path.join(tempfile.gettempdir(), "no-such-index.json"), offline=True)
+            self.assertEqual((seen, build_index.HASHES), ([], {}))
+        finally:
+            build_index.urllib.request.urlopen = old
+            build_index.HASHES.clear()
