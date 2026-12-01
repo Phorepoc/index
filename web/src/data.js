@@ -9,14 +9,14 @@ import index from '@index'
 
 export const SITE = 'Phorepoc Catalogue'
 export const generated = index.generated
-export const banner = { title: SITE, text: 'Apps, codecs, engines and tools for Phorepoc, on ARM and x32. All open source.' }
+export const banner = { title: SITE, text: 'Apps, codecs, engines and tools for Phorepoc, on ARM, x32, arm64 and x64. All open source.' }
 
-// architectures, in the order the download menu offers them (64-bit userspace comes later)
-export const ARCHES = ['arm', 'x32', 'aarch64', 'x64']
+// architectures, in the order the download menu offers them
+export const ARCHES = ['arm', 'x32', 'arm64', 'x64']
 const ARCH_INFO = {
   arm: { label: 'ARM', note: 'ARM (32-bit)' },
   x32: { label: 'x32', note: 'x32 (amd64, 32-bit pointers)' },
-  aarch64: { label: 'AArch64', note: 'AArch64 (64-bit ARM)' },
+  arm64: { label: 'arm64', note: 'arm64 (64-bit ARM)' },
   x64: { label: 'x64', note: 'x64 (amd64, 64-bit)' },
 }
 export const archLabelOf = (a) => (ARCH_INFO[a] ? ARCH_INFO[a].label : a)

@@ -15,6 +15,7 @@ A = icongen.ACCENTS
 ICONS = {
     "webkit-symbian-arm": ("cog", A["browser"]), "webkit-symbian-x32": ("cog", A["browser"]),
     "phebrowser-arm": ("compass", A["browser"]), "phebrowser-x32": ("compass", A["browser"]),
+    "phebrowser-arm64": ("compass", A["browser"]), "phebrowser-x64": ("compass", A["browser"]),
     "orbit-ui-x32": ("globe", A["photos"]),
     "screenrec-a64-arm": ("record", A["videos"]),
     "dav-sync-arm": ("sync", A["contacts"]), "dav-sync-x32": ("sync", A["contacts"]),
@@ -22,6 +23,7 @@ ICONS = {
     "glib-symbian-x32": ("cube", A["notes"]), "dbus-symbian-x32": ("nodes", A["notes"]), "hildon-ui-demo-x32": ("window", A["calendar"]),
     "proteus-x32": ("screenchip", A["calculator"]),
     "catalogue-arm": ("download", A["store"]), "catalogue-x32": ("download", A["store"]),
+    "catalogue-arm64": ("download", A["store"]), "catalogue-x64": ("download", A["store"]),
     "hildon-clock-widget-x32": ("clock", A["clock"]), "hildon-date-widget-x32": ("calendar", A["calendar"]),
     "hildon-status-widget-x32": ("meters", A["notes"]),
     "hildon-settings-x32": ("sliders", A["contacts"]),

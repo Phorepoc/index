@@ -1,0 +1,27 @@
+{
+  "id": "phebrowser-x64",
+  "group": "phebrowser",
+  "name": "Phorepoc Browser",
+  "category": "app",
+  "tags": [
+    "web"
+  ],
+  "license": "EPL-2.0 OR GPL-2.0-or-later",
+  "homepage": "https://github.com/Phorepoc/s60-browser-shell",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/s60-browser-shell",
+    "asset": "^phebrowser-x64[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ]
+  },
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png"
+  ]
+}

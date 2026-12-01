@@ -1,0 +1,29 @@
+{
+  "id": "catalogue-arm64",
+  "group": "catalogue",
+  "name": "Catalogue",
+  "category": "app",
+  "tags": [
+    "system",
+    "tool"
+  ],
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/Phorepoc/catalogue",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/catalogue",
+    "asset": "^catalogue-arm64[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm64"
+    ],
+    "min_core": "2026.11.13.101223"
+  },
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png"
+  ]
+}

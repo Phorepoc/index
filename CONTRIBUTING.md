@@ -50,7 +50,7 @@
      the words exactly (the checker rejects any other). Say what the item *is* first, then what it is *for*.
    - `releases`: the tags you ask to be approved, or `"latest"` (the newest non-prerelease, picked up daily).
    - `compatibility.arch`: `arm` (32-bit ARM: phones), `x32` (amd64 with 32-bit pointers: PCs and virtual machines);
-     `aarch64` and `x64` are reserved for 64-bit userspace. Optional: `boards` (e.g. `["pinephone"]`),
+     `arm64` (64-bit ARM) and `x64` (amd64, 64-bit pointers) for the 64-bit Phorepoc images. Optional: `boards` (e.g. `["pinephone"]`),
      `min_core`, `legacy` (also runs on stock Symbian OS 9.x phones), `needs_platsec_hack` (installs only on a phone
      whose platform security is patched). `min_core` is the oldest core the item runs on, written as that core commit's
      UTC committer time, `YYYY.MM.DD.HHMMSS` (`TZ=UTC git log -1 --format=%cd --date=format-local:%Y.%m.%d.%H%M%S <commit>`
