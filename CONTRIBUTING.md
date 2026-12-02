@@ -29,7 +29,7 @@
      "group": "hello",
      "name": "Hello",
      "category": "app",
-     "license": "EPL-1.0",
+     "license": "AGPL-3.0-only",
      "homepage": "https://github.com/someone/hello",
      "source": {"type": "github", "repo": "someone/hello", "asset": "\\.sisx?$"},
      "releases": ["v1.0"],
