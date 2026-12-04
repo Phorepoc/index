@@ -17,6 +17,7 @@ Output (sorted by id, stable):
   {"format": 1, "generated": "<UTC time>", "categories": [{"tag", "name", "count", "icon_url"}, ...] (vocabulary
    order, only tags with items), "banner": {"title", "text"}, "items": [{<the listing>, "summary": ..., "description":
    <Markdown>, "description_plain": <the same as plain text, for screens that draw no Markdown>, "icon_url": ...,
+   "icon_svg_url": ... (SVG Tiny, only when the listing has icon-tiny.svg; older clients ignore it),
    "screenshot_urls": [...], "resolved": [{"tag", "published", "asset", "url", "size", "sha256"}, ...] (the approved
    release(s), as format 1 always had them), "versions": [{"tag", "published", "assets": [{"asset", "url", "size",
    "sha256", "uid"}]}, ...] (every approved release, newest first; older clients ignore it)}, ...]}. "uid" (on resolved and
@@ -315,6 +316,10 @@ def main() -> int:
             url = lambda f: f"{BASE}/listings/{lid}/{f}"   # noqa: E731
             if "icon" in item:
                 item["icon_url"] = url(item["icon"])
+            # the scalable icon, when the listing ships one: the device renders it at the row's size (icon_url stays,
+            # for older clients and for listings whose logo exists only as a bitmap)
+            if os.path.isfile(os.path.join(LISTINGS, lid, "icon-tiny.svg")):
+                item["icon_svg_url"] = url("icon-tiny.svg")
             item["screenshot_urls"] = [url(f) for f in item.get("screenshots", [])]
             if not a.offline:
                 try:

@@ -176,6 +176,64 @@ def svg(glyph, accent, title="icon"):
            glyph_main=_svg_glyph(glyph, 'transform="%s" %s' % (place, stroke)))
 
 
+def _clip_convex(subject, clipper):
+    """Sutherland-Hodgman: the part of polygon subject inside the convex polygon clipper"""
+    def inside(p, a, b):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0
+
+    def cut(p, q, a, b):
+        x1, y1, x2, y2, x3, y3, x4, y4 = p[0], p[1], q[0], q[1], a[0], a[1], b[0], b[1]
+        d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+    out = subject
+    for i in range(len(clipper)):
+        a, b = clipper[i], clipper[(i + 1) % len(clipper)]
+        src, out = out, []
+        for j in range(len(src)):
+            p, q = src[j], src[(j + 1) % len(src)]
+            if inside(q, a, b):
+                if not inside(p, a, b):
+                    out.append(cut(p, q, a, b))
+                out.append(q)
+            elif inside(p, a, b):
+                out.append(cut(p, q, a, b))
+    return out
+
+
+def svg_tiny(glyph, accent):
+    """the same icon as SVG Tiny 1.2, for the device's SVG engine (which draws no filters, clip paths or stroke
+    gradients): the rim crescent is cut to the tile as a polygon, the blurred cast shadow is stacked offset copies, the glyph
+    is one solid stroke colour with its white top highlight"""
+    top, bottom = tile_colours(accent)
+    L = LIGHT
+    half = 50 * TILE
+    tile = squircle_points(50, 50, half)
+    if (tile[1][0] - tile[0][0]) * (tile[2][1] - tile[0][1]) - (tile[1][1] - tile[0][1]) * (tile[2][0] - tile[0][0]) < 0:
+        tile = tile[::-1]
+    shifted = squircle_points(50, 50 + 100 * L["rim"], half)
+    inner = _clip_convex(shifted if (shifted[1][0] - shifted[0][0]) * (shifted[2][1] - shifted[0][1]) - (shifted[1][1] - shifted[0][1]) * (shifted[2][0] - shifted[0][0]) >= 0 else shifted[::-1], tile)
+    gs = 100 * TILE * GLYPH / 24.0
+    place = "translate(50 50) scale(%.4f) translate(-12 -12)" % gs
+    rim = _tohex(_rgb(*(_hsl(top)[0], _hsl(top)[1], _hsl(top)[2] + L["rim_light"])))
+    shadow = _tohex(tuple(v * 0.55 for v in bottom))
+
+    def glyph_in(colour, extra=""):
+        g = _svg_glyph(glyph, 'transform="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linecap="round" stroke-linejoin="round"%s'
+                       % (place, colour, STROKE, extra))
+        return g.replace('fill="currentColor"', 'fill="%s"' % colour)
+    steps = 4
+    cast = "".join('<g transform="translate(0 %.2f)">%s</g>' % (100 * L["cast_offset"] * (i + 1) / steps,
+                   glyph_in(shadow, ' stroke-opacity="%.3f"' % (L["cast_opacity"] / steps))) for i in range(steps))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="100" height="100" viewBox="0 0 100 100">\n'
+            '<defs><linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="%.2f" x2="0" y2="%.2f">'
+            '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>\n'
+            '<path d="%s" fill="url(#tile)"/>\n<path d="%s %s" fill="%s" fill-opacity="%s" fill-rule="evenodd"/>\n%s\n'
+            '<g transform="translate(0 -0.6)">%s</g>\n%s\n</svg>\n'
+            % (100 * L["gradient_start"], 100 * L["gradient_end"], _tohex(top), _tohex(bottom), _path(tile), _path(tile),
+               _path(inner), rim, L["rim_opacity"], cast, glyph_in(L["highlight"]), glyph_in(L["glyph"][1])))
+
+
 def render_png(glyph, accent, size=256, ss=4):
     """the icon as an RGBA Pillow image of size x size (transparent outside the squircle)"""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter

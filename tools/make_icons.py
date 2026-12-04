@@ -87,6 +87,9 @@ if __name__ == "__main__":
         folder = os.path.join(ROOT, "listings", lid)
         with open(os.path.join(folder, "icon.svg"), "w", newline="\n") as f:
             f.write(icongen.svg(G[glyph], accent, lid))
+        # the device's copy: SVG Tiny (no filters / clip paths), rendered at the row's size by the Catalogue app
+        with open(os.path.join(folder, "icon-tiny.svg"), "w", newline="\n") as f:
+            f.write(icongen.svg_tiny(G[glyph], accent))
         icongen.render_png(G[glyph], accent, 256).save(os.path.join(folder, "icon.png"))
         print("icon:", lid, glyph, accent)
     os.makedirs(os.path.join(ROOT, "categories"), exist_ok=True)
