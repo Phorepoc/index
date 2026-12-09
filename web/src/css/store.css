@@ -18,7 +18,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .brand-logo { width: 32px; height: 32px; margin-right: var(--hd-space-double); }
 /* the page: one column, the web page gutter; the HdSiteHeader phone toolbar sits over the bottom (HdFooter pads for it) */
 .page { max-width: 1120px; margin: 0 auto; padding: 0 var(--hd-space-page) var(--hd-space-section); min-height: 70vh; box-sizing: border-box; }
-.note { max-width: 68ch; color: var(--hd-c-fg-secondary); font-size: var(--hd-font-size-small); margin: 0 0 var(--hd-space-block); }
+
 section { margin-top: var(--hd-space-block); }
 .hd-section-header { padding-left: 0; padding-right: 0; }
 
@@ -115,6 +115,34 @@ section { margin-top: var(--hd-space-block); }
 .rows > li { min-width: 0; overflow: hidden; }
 .rows .hd-list-item__text { min-width: 0; }
 .rows .hd-list-item__subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hd-site-header__actions { min-width: 0; flex: 0 1 320px; margin-left: auto; }
-.hd-site-header__actions .hd-search { width: 100%; }
-@media (max-width: 599px) { .hd-site-header__brand { font-size: 0; gap: 0; } .brand-logo { margin-right: 0; } }   /* phone: the logo stands for the name */
+
+/* the dark bar and the category strip under it: icons and names, scrolls sideways on a phone */
+.skip { position: absolute; left: -999px; top: 0; background: var(--hd-c-surface); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+.bar { background: linear-gradient(#3A3A3A, #141414); color: #fff; position: sticky; top: 0; z-index: 5; }
+.bar-in { max-width: 1120px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: var(--hd-font-size-large); min-height: 44px; white-space: nowrap; }
+.search { flex: 0 1 360px; margin-left: auto; min-width: 0; }
+.cats { border-top: 1px solid rgba(255, 255, 255, .08); }
+.cats-in { max-width: 1120px; margin: 0 auto; padding: 4px 8px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.cats-in::-webkit-scrollbar { display: none; }
+.cat-link { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; white-space: nowrap;
+  color: #C8C8C8; text-decoration: none; font-size: var(--hd-font-size-small); }
+.cat-link img { width: 24px; height: 24px; }
+.cat-link:hover, .cat-link.on { color: #fff; background: rgba(255, 255, 255, .1); }
+@media (min-width: 960px) { .cats-in { justify-content: safe center; } }
+@media (max-width: 599px) { .brand span { display: none; } }
+.hd-footer { padding-bottom: 48px; }
+
+/* home: the Catalogue block, dark and set apart from the app lists */
+.hero { background: linear-gradient(#3A3A3A, #141414); color: #fff; border-radius: var(--hd-radius-card); padding: 28px 20px; margin: 16px 0 0;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hero h1 { font-size: 2.2rem; margin-bottom: .3em; color: inherit; }
+.hero p { margin: 0 auto; color: #C8C8C8; font-size: var(--hd-font-size-large); max-width: 40em; }
+.hero-logo { width: 80px; height: 80px; margin-bottom: 8px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.hero .hero-note { font-size: var(--hd-font-size-small); margin-top: 14px; max-width: 34em; }
+@media (min-width: 600px) { .hero { padding: 48px 40px; } .hero h1 { font-size: 3rem; } }
+
+/* the carousel's page dots: n = 2.8 squircles, never circles */
+.car-dots .hd-page-indicator__dot { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.00 50.00L99.83 59.52L99.31 65.56L98.45 70.67L97.25 75.18L95.71 79.22L93.82 82.86L91.60 86.12L89.04 89.04L86.12 91.60L82.86 93.82L79.22 95.71L75.18 97.25L70.67 98.45L65.56 99.31L59.52 99.83L50.00 100.00L40.48 99.83L34.44 99.31L29.33 98.45L24.82 97.25L20.78 95.71L17.14 93.82L13.88 91.60L10.96 89.04L8.40 86.12L6.18 82.86L4.29 79.22L2.75 75.18L1.55 70.67L0.69 65.56L0.17 59.52L0.00 50.00L0.17 40.48L0.69 34.44L1.55 29.33L2.75 24.82L4.29 20.78L6.18 17.14L8.40 13.88L10.96 10.96L13.88 8.40L17.14 6.18L20.78 4.29L24.82 2.75L29.33 1.55L34.44 0.69L40.48 0.17L50.00 0.00L59.52 0.17L65.56 0.69L70.67 1.55L75.18 2.75L79.22 4.29L82.86 6.18L86.12 8.40L89.04 10.96L91.60 13.88L93.82 17.14L95.71 20.78L97.25 24.82L98.45 29.33L99.31 34.44L99.83 40.48Z'/%3E%3C/svg%3E") center / 8px 8px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.00 50.00L99.83 59.52L99.31 65.56L98.45 70.67L97.25 75.18L95.71 79.22L93.82 82.86L91.60 86.12L89.04 89.04L86.12 91.60L82.86 93.82L79.22 95.71L75.18 97.25L70.67 98.45L65.56 99.31L59.52 99.83L50.00 100.00L40.48 99.83L34.44 99.31L29.33 98.45L24.82 97.25L20.78 95.71L17.14 93.82L13.88 91.60L10.96 89.04L8.40 86.12L6.18 82.86L4.29 79.22L2.75 75.18L1.55 70.67L0.69 65.56L0.17 59.52L0.00 50.00L0.17 40.48L0.69 34.44L1.55 29.33L2.75 24.82L4.29 20.78L6.18 17.14L8.40 13.88L10.96 10.96L13.88 8.40L17.14 6.18L20.78 4.29L24.82 2.75L29.33 1.55L34.44 0.69L40.48 0.17L50.00 0.00L59.52 0.17L65.56 0.69L70.67 1.55L75.18 2.75L79.22 4.29L82.86 6.18L86.12 8.40L89.04 10.96L91.60 13.88L93.82 17.14L95.71 20.78L97.25 24.82L98.45 29.33L99.31 34.44L99.83 40.48Z'/%3E%3C/svg%3E") center / 8px 8px no-repeat; }

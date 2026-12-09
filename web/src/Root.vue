@@ -1,9 +1,9 @@
 <script setup>
-// The page frame from the Etesian kit: HdSiteHeader (a top bar from 600px, the N9 bottom toolbar with More below it),
-// the search field in its actions, HdFooter. The links are the listing kinds (data.js kinds).
-import { ref, watch, computed } from 'vue'
+// The page frame: the dark bar (brand, the kit's search field), the category strip (the listing kinds, icon + name),
+// the kit's HdFooter.
+import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { HdSiteHeader, HdSearchField, HdFooter } from '@etesian-design/vue'
+import { HdSearchField, HdFooter } from '@etesian-design/vue'
 import { itemById, categoryBySlug, banner, kinds, slug } from './data.js'
 import { pageMeta } from './meta.js'
 
@@ -12,12 +12,6 @@ const route = useRoute()
 const router = useRouter()
 const q = ref(String(route.query.q || ''))
 
-// each kind's line icon (the kit's icon set)
-const ICONS = { app: 'grid', game: 'star', driver: 'data', library: 'folder', codec: 'play', theme: 'photo', tool: 'wrench', system: 'settings' }
-const links = computed(() => kinds.map((c) => ({
-  href: `${base}category/${slug(c.tag)}/`, label: c.name, icon: ICONS[c.tag] || 'chevron-right',
-  current: route.path === `/category/${slug(c.tag)}/`,
-})))
 const footer = [
   { title: 'Catalogue', links: [{ label: 'All apps', href: `${base}apps/` }, { label: 'index.json', href: `${base}index.json` }] },
   { title: 'Contribute', links: [{ label: 'Add or update a listing', href: 'https://github.com/Phorepoc/index' },
@@ -36,10 +30,25 @@ watch(() => route.fullPath, () => {
 </script>
 
 <template>
-  <HdSiteHeader brand="Phorepoc Catalogue" :brand-href="base" :home-current="route.path === '/'" :links="links">
-    <template #logo><img class="brand-logo" :src="`${base}favicon.png`" alt="" width="32" height="32"></template>
-    <template #actions><HdSearchField v-model="q" label="Search the catalogue" /></template>
-  </HdSiteHeader>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="bar-in">
+      <router-link to="/" class="brand" aria-label="Phorepoc Catalogue home">
+        <img :src="`${base}favicon.png`" alt="" width="32" height="32">
+        <span>Phorepoc Catalogue</span>
+      </router-link>
+      <div class="search"><HdSearchField v-model="q" label="Search the catalogue" /></div>
+    </div>
+    <nav class="cats" aria-label="Categories">
+      <ul class="cats-in">
+        <li v-for="c in kinds" :key="c.tag">
+          <router-link :to="`/category/${slug(c.tag)}/`" class="cat-link hd-sqm" active-class="on">
+            <img :src="c.icon_url" alt="" width="24" height="24"><span>{{ c.name }}</span>
+          </router-link>
+        </li>
+      </ul>
+    </nav>
+  </header>
   <main id="main" class="page">
     <router-view />
   </main>
