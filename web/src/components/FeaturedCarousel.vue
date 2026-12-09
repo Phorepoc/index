@@ -4,6 +4,7 @@
 // or the keyboard focus is on it, and does not move by itself (nor animate) with prefers-reduced-motion. Arrows and a
 // horizontal swipe move it by one card.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { HdToolIcon, HdPageIndicator } from '@etesian-design/vue'
 import { archLabelOf } from '../data.js'
 const props = defineProps({ items: { type: Array, required: true }, interval: { type: Number, default: 4500 } })
 const n = props.items.length
@@ -47,8 +48,8 @@ const active = computed(() => ((pos.value - n) % n + n) % n)
        @mouseenter="pause" @mouseleave="resume" @focusin="pause" @focusout="resume"
        @touchstart.passive="touchStart" @touchend="touchEnd">
     <div class="arrows">
-      <button type="button" class="arrow" aria-label="Previous app" @click="go(-1)">&lsaquo;</button>
-      <button type="button" class="arrow" aria-label="Next app" @click="go(1)">&rsaquo;</button>
+      <HdToolIcon icon="back" label="Previous app" @click="go(-1)" />
+      <HdToolIcon icon="chevron-right" label="Next app" @click="go(1)" />
     </div>
     <div class="car-view">
       <ul class="car-track" :class="{ still: !animate }" :style="{ '--pos': pos }" @transitionend="wrap">
@@ -56,12 +57,12 @@ const active = computed(() => ((pos.value - n) % n + n) % n)
           <router-link :to="`/app/${a.id}/`" class="card feat-card" :tabindex="k === pos ? 0 : -1">
             <img class="icon" :src="a.icon_url" alt="" width="72" height="72">
             <span class="feat-name">{{ a.name }}</span>
-            <span class="feat-arch"><span v-for="x in a.arches" :key="x" class="arch">{{ archLabelOf(x) }}</span></span>
+            <span class="feat-arch"><span v-for="x in a.arches" :key="x" class="arch hd-sqm">{{ archLabelOf(x) }}</span></span>
             <span class="feat-sum">{{ a.summary }}</span>
           </router-link>
         </li>
       </ul>
     </div>
-    <p class="car-dots" aria-hidden="true"><span v-for="(a, k) in items" :key="a.id" :class="{ on: k === active }" /></p>
+    <HdPageIndicator class="car-dots" :total="items.length" :current="active" label="Featured apps" />
   </div>
 </template>

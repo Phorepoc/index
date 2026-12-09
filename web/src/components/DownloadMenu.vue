@@ -44,7 +44,7 @@ const back = () => { arch.value = null }
           <li v-for="v in arch.versions" :key="v.url">
             <HdListItem :title="v.tag" :href="v.url"
                         :subtitle="`${v.asset} · ${formatSize(v.size)}${v.published ? ' · ' + date(v.published) : ''}`" @click="hide">
-              <template v-if="v.latest" #trailing><span class="dl-latest">Latest</span></template>
+              <template v-if="v.latest" #trailing><span class="dl-latest hd-sqm">Latest</span></template>
             </HdListItem>
           </li>
         </ul>

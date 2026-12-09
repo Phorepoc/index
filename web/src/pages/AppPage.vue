@@ -17,13 +17,13 @@ const date = (s) => (s ? s.slice(0, 10) : '')
   <nav class="crumbs" aria-label="Breadcrumb"><router-link to="/">Phorepoc Catalogue</router-link> / <span>{{ item ? item.name : 'App' }}</span></nav>
   <article v-if="item" class="app-page">
     <header class="page-head">
-      <img class="icon big" :src="item.icon_url" alt="" width="96" height="96">
+      <img class="logo big" :src="item.icon_url" alt="" width="96" height="96">
       <div>
         <h1>{{ item.name }}</h1>
         <p class="summary">{{ item.summary }}</p>
         <DownloadMenu v-if="downloads.length" :app="item" class="head-dl" />
         <ul class="chips" aria-label="Categories">
-          <li v-for="c in tags" :key="c.tag"><router-link :to="`/category/${slug(c.tag)}/`" class="chip">{{ c.name }}</router-link></li>
+          <li v-for="c in tags" :key="c.tag"><router-link :to="`/category/${slug(c.tag)}/`" class="chip hd-sqm">{{ c.name }}</router-link></li>
         </ul>
       </div>
     </header>
