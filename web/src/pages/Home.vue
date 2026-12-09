@@ -1,8 +1,6 @@
 <script setup>
-// Home: the Catalogue block (dark, the one accent button of the view) set apart from the app lists below it: section
-// headers (bold grey label, thin line) over full-width list rows.
-import { HdButton, HdSectionHeader } from '@etesian-design/vue'
 import { banner, newApps, apps, featured, self, NEW_COUNT } from '../data.js'
+import { HdButton } from '@etesian-design/vue'
 import AppCard from '../components/AppCard.vue'
 import DownloadMenu from '../components/DownloadMenu.vue'
 import FeaturedCarousel from '../components/FeaturedCarousel.vue'
@@ -11,7 +9,7 @@ const base = import.meta.env.BASE_URL
 
 <template>
   <section class="hero">
-    <img class="hero-logo" :src="`${base}favicon.png`" alt="" width="80" height="80">
+    <img class="hero-logo" :src="`${base}favicon.png`" alt="" width="96" height="96">
     <h1>{{ banner.title }}</h1>
     <p>{{ banner.text }}</p>
     <div v-if="self" class="hero-actions">
@@ -22,24 +20,23 @@ const base = import.meta.env.BASE_URL
       ARM one also installs on older Symbian^3 systems. Catalogue keeps itself up to date from this list.</p>
   </section>
 
-  <section v-if="featured.length" aria-label="Featured">
-    <HdSectionHeader title="Featured" align="start" />
+  <section v-if="featured.length" class="featured" aria-labelledby="feat">
+    <h2 id="feat">Featured</h2>
     <FeaturedCarousel :items="featured" />
   </section>
 
-  <section aria-label="New and updated">
-    <HdSectionHeader title="New and updated" align="start">
-      <template v-if="apps.length > NEW_COUNT" #action>
-        <HdButton size="small" :href="`${base}apps/`">See all {{ apps.length }}</HdButton>
-      </template>
-    </HdSectionHeader>
-    <ul class="rows">
+  <section aria-labelledby="new">
+    <div class="sec-head">
+      <h2 id="new">New and updated</h2>
+      <HdButton v-if="apps.length > NEW_COUNT" size="small" :href="`${base}apps/`">See all {{ apps.length }} apps</HdButton>
+    </div>
+    <ul class="app-list">
       <li v-for="i in newApps" :key="i.id"><AppCard :item="i" /></li>
     </ul>
   </section>
 
-  <section class="contribute" aria-label="Made in the open">
-    <HdSectionHeader title="Made in the open" align="start" />
+  <section class="contribute" aria-labelledby="add">
+    <h2 id="add">Made in the open</h2>
     <p>Everything here is open source and lives in its own repository. The list itself is a repository too: add your app with
       one pull request.</p>
     <HdButton href="https://github.com/Phorepoc/index/blob/main/CONTRIBUTING.md">Add your app</HdButton>

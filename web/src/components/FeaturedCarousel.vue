@@ -4,7 +4,7 @@
 // or the keyboard focus is on it, and does not move by itself (nor animate) with prefers-reduced-motion. Arrows and a
 // horizontal swipe move it by one card.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import { HdToolIcon, HdPageIndicator } from '@etesian-design/vue'
+import { HdToolIcon } from '@etesian-design/vue'
 import { archLabelOf } from '../data.js'
 const props = defineProps({ items: { type: Array, required: true }, interval: { type: Number, default: 4500 } })
 const n = props.items.length
@@ -63,6 +63,6 @@ const active = computed(() => ((pos.value - n) % n + n) % n)
         </li>
       </ul>
     </div>
-    <HdPageIndicator class="car-dots" :total="items.length" :current="active" label="Featured apps" />
+    <p class="car-dots" aria-hidden="true"><span v-for="(a, k) in items" :key="a.id" :class="{ on: k === active }" /></p>
   </div>
 </template>

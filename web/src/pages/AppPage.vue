@@ -17,7 +17,7 @@ const date = (s) => (s ? s.slice(0, 10) : '')
   <nav class="crumbs" aria-label="Breadcrumb"><router-link to="/">Phorepoc Catalogue</router-link> / <span>{{ item ? item.name : 'App' }}</span></nav>
   <article v-if="item" class="app-page">
     <header class="page-head">
-      <img class="logo big" :src="item.icon_url" alt="" width="96" height="96">
+      <img class="icon big" :src="item.icon_url" alt="" width="96" height="96">
       <div>
         <h1>{{ item.name }}</h1>
         <p class="summary">{{ item.summary }}</p>

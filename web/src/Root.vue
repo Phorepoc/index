@@ -1,9 +1,7 @@
 <script setup>
-// The page frame: the dark bar (brand, the kit's search field), the category strip (the listing kinds, icon + name),
-// the kit's HdFooter.
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { HdSearchField, HdFooter } from '@etesian-design/vue'
+import { HdSearchField } from '@etesian-design/vue'
 import { itemById, categoryBySlug, banner, kinds, slug } from './data.js'
 import { pageMeta } from './meta.js'
 
@@ -12,13 +10,7 @@ const route = useRoute()
 const router = useRouter()
 const q = ref(String(route.query.q || ''))
 
-const footer = [
-  { title: 'Catalogue', links: [{ label: 'All apps', href: `${base}apps/` }, { label: 'index.json', href: `${base}index.json` }] },
-  { title: 'Contribute', links: [{ label: 'Add or update a listing', href: 'https://github.com/Phorepoc/index' },
-    { label: 'Logo sources and terms', href: 'https://github.com/Phorepoc/index/blob/main/LOGOS.md' }] },
-]
-
-// the search field: typing shows the results page, clearing it goes back
+// the search box lives in the header: typing shows the results page, clearing it goes back
 watch(q, (v) => {
   if (v && v.trim()) router.replace({ path: '/search/', query: { q: v } })
   else if (route.path === '/search/') router.replace({ path: '/' })
@@ -49,8 +41,12 @@ watch(() => route.fullPath, () => {
       </ul>
     </nav>
   </header>
-  <main id="main" class="page">
+  <main id="main">
     <router-view />
   </main>
-  <HdFooter :columns="footer" note="Phorepoc Catalogue is the app source for Phorepoc. Everything listed is open source, and each item links to its source. Projects' logos belong to their owners and are shown unmodified. Qt is a registered trademark of The Qt Company Ltd. and its subsidiaries." />
+  <footer class="foot">
+    <p>Phorepoc Catalogue is the app source for Phorepoc. Everything listed is open source, and each item links to its source.</p>
+    <p>Projects' logos belong to their owners and are shown unmodified (<a href="https://github.com/Phorepoc/index/blob/main/LOGOS.md">sources and terms</a>). Qt is a registered trademark of The Qt Company Ltd. and its subsidiaries.</p>
+    <p><router-link to="/apps/">All apps</router-link> &middot; <a href="https://github.com/Phorepoc/index">Add or update a listing</a> &middot; <a href="/index/index.json">index.json</a></p>
+  </footer>
 </template>

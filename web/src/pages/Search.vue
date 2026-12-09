@@ -13,7 +13,7 @@ const results = computed(() => search(q.value))
   <p v-if="!q.trim()" class="muted">Type in the search box to look for an app by name, tag or description.</p>
   <template v-else>
     <p role="status" class="muted">{{ results.length }} {{ results.length === 1 ? 'result' : 'results' }} for "{{ q }}"</p>
-    <ul class="rows">
+    <ul class="app-list">
       <li v-for="i in results" :key="i.id"><AppCard :item="i" /></li>
     </ul>
   </template>
