@@ -4,8 +4,7 @@
   "name": "Etesian",
   "category": "system",
   "tags": [
-    "system",
-    "theme"
+    "system"
   ],
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/Phorepoc/etesian-ui",
@@ -15,12 +14,14 @@
     "repo": "Phorepoc/etesian-ui",
     "asset": "^etesian-ui-arm[.]sis$"
   },
-  "releases": ["v0.4.4"],
+  "releases": "latest",
   "compatibility": {
     "arch": [
       "arm"
     ],
     "min_core": "2026.11.21.112556",
-    "boards": ["pinephone"]
+    "boards": [
+      "pinephone"
+    ]
   }
 }

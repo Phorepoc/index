@@ -1,0 +1,23 @@
+{
+  "id": "etesian-theme-arm",
+  "group": "etesian-theme",
+  "name": "Etesian theme",
+  "category": "theme",
+  "tags": [
+    "theme"
+  ],
+  "license": "AGPL-3.0-only AND LGPL-2.1-or-later",
+  "homepage": "https://github.com/Phorepoc/etesian-theme",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/etesian-theme",
+    "asset": "^etesian-theme-arm[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm"
+    ]
+  }
+}

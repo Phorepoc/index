@@ -2,9 +2,10 @@
   "id": "hildon-theme-alpha-x32",
   "group": "hildon-theme-alpha",
   "name": "Hildon theme alpha",
-  "category": "theme",
+  "category": "system",
   "tags": [
-    "theme"
+    "graphics",
+    "system"
   ],
   "license": "GPL-3.0-only AND CC-BY-SA-2.5",
   "homepage": "https://github.com/Phorepoc/hildon-theme-alpha",

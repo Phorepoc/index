@@ -4,8 +4,7 @@
   "name": "Orbit",
   "category": "system",
   "tags": [
-    "system",
-    "theme"
+    "system"
   ],
   "license": "LGPL-2.1-only WITH Nokia-Qt-LGPL-exception-1.1 AND EPL-1.0",
   "homepage": "https://github.com/Phorepoc/orbit-ui",
