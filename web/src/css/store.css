@@ -110,7 +110,7 @@ a.card:hover { background: var(--hd-c-surface-raised); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
 .hero-note { font-size: var(--hd-font-size-small) !important; margin-top: 14px !important; max-width: 34em !important; }
 .dl-btn { min-height: 44px; }
-.hero .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 1.6em; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 1.6em; }
 .sec-head h2 { margin-top: 0; }
 .see-all { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
 .contribute { text-align: center; padding: 8px 0 16px; }
