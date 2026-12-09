@@ -88,6 +88,10 @@ export const inCategory = (tag) => apps.filter((i) => i.tags.includes(tag) || i.
 // the index counts listings (one per architecture); the site counts apps
 export const categories = (index.categories || []).map((c) => ({ ...c, count: inCategory(c.tag).length })).filter((c) => c.count)
 export const categoryBySlug = (s) => categories.find((c) => slug(c.tag) === s)
+// the header strip: the listing kinds only (schema/listing.schema.json "category"); the finer tags keep their pages,
+// reached from an app's tags, so the strip stays short enough to read on a phone
+const KINDS = ['app', 'game', 'driver', 'library', 'codec', 'theme', 'tool', 'system']
+export const kinds = categories.filter((c) => KINDS.includes(c.tag))
 // an app by its group, or by one of its listings' ids, so the older /app/<listing id>/ addresses keep working
 export const itemById = (id) => apps.find((a) => a.id === id) || apps.find((a) => a.packages.some((p) => p.listing === id))
 export const oldIds = () => all.map((i) => i.id).filter((id) => !apps.some((a) => a.id === id))
