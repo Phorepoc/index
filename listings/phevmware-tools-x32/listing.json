@@ -1,0 +1,24 @@
+{
+  "id": "phevmware-tools-x32",
+  "group": "phevmware-tools",
+  "name": "VMware tools",
+  "category": "driver",
+  "tags": [
+    "driver",
+    "system"
+  ],
+  "license": "LGPL-2.1-only",
+  "homepage": "https://github.com/Phorepoc/phevmware-tools",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/phevmware-tools",
+    "asset": "^phevmware-tools-x32[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x32"
+    ]
+  }
+}

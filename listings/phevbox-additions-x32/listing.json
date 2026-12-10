@@ -1,0 +1,24 @@
+{
+  "id": "phevbox-additions-x32",
+  "group": "phevbox-additions",
+  "name": "VirtualBox guest additions",
+  "category": "driver",
+  "tags": [
+    "driver",
+    "system"
+  ],
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Phorepoc/phevbox-additions",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/phevbox-additions",
+    "asset": "^phevbox-additions-x32[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x32"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ov5640-firmware-arm",
+  "group": "ov5640-firmware",
+  "name": "Camera autofocus firmware (PinePhone)",
+  "category": "driver",
+  "tags": [
+    "driver",
+    "media"
+  ],
+  "license": "LicenseRef-OmniVision-unlicensed",
+  "homepage": "https://github.com/Phorepoc/ov5640-firmware",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/ov5640-firmware",
+    "asset": "^ov5640-firmware-arm[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm"
+    ]
+  },
+  "requires": [
+    "camera-a64-arm"
+  ]
+}

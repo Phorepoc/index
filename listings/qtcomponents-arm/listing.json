@@ -1,0 +1,28 @@
+{
+  "id": "qtcomponents-arm",
+  "group": "qtcomponents",
+  "name": "Qt Quick Components",
+  "category": "library",
+  "tags": [
+    "library",
+    "developer"
+  ],
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/Phorepoc/qt-symbian",
+  "icon": "icon.png",
+  "icon_credit": "The Qt logo, unmodified (scaled), (c) The Qt Company; Qt is a registered trademark of The Qt Company Ltd. and its subsidiaries.",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/qt-symbian",
+    "asset": "^qtcomponents-arm[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm"
+    ]
+  },
+  "requires": [
+    "qt-symbian-arm"
+  ]
+}
