@@ -1,0 +1,24 @@
+{
+  "id": "camera-a64-arm",
+  "group": "camera-a64",
+  "name": "Camera driver (PinePhone)",
+  "category": "driver",
+  "tags": [
+    "driver",
+    "media"
+  ],
+  "license": "GPL-2.0-only",
+  "homepage": "https://github.com/Phorepoc/camera-a64",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/camera-a64",
+    "asset": "^camera-a64-arm\\.sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm"
+    ]
+  }
+}
