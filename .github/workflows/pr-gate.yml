@@ -12,7 +12,7 @@ jobs:
   gate:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4          # the base branch (pull_request_target's default): our tools, not the PR's
+      - uses: actions/checkout@v7
       - name: Changed files within one listing folder
         env:
           GH_TOKEN: ${{ github.token }}
