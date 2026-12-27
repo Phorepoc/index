@@ -1,0 +1,31 @@
+{
+  "id": "netsurf-symbian-legacy-arm",
+  "group": "netsurf-symbian-legacy",
+  "name": "NetSurf for older phones",
+  "category": "library",
+  "tags": [
+    "browser engine",
+    "web"
+  ],
+  "license": "GPL-2.0-only AND MIT AND curl AND IJG AND Libpng AND FTL AND Apache-2.0 AND MPL-2.0",
+  "homepage": "https://github.com/Phorepoc/netsurf-symbian",
+  "icon": "icon.png",
+  "icon_credit": "The NetSurf icon from the NetSurf source (frontends/gtk/res/netsurf.xpm), GPL-2.0, (c) The NetSurf Developers, unmodified (scaled).",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/netsurf-symbian",
+    "asset": "^netsurf-symbian-legacy-arm[.]sis$",
+    "text": "catalogue/legacy"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "arm"
+    ],
+    "legacy": true,
+    "builtin_on_phorepoc": true
+  },
+  "screenshots": [
+    "screenshot-1.png"
+  ]
+}

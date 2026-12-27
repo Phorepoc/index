@@ -20,7 +20,8 @@
   "compatibility": {
     "arch": [
       "arm"
-    ]
+    ],
+    "legacy": false
   },
   "screenshots": [
     "screenshot-1.png"

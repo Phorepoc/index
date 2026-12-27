@@ -47,10 +47,10 @@
         "boards": {"description": "Absent = any board of the architecture",
                    "type": "array", "items": {"type": "string"}},
         "min_core": {"description": "Oldest core the item runs on: that core commit's UTC committer time, YYYY.MM.DD.HHMMSS (images state theirs as core= in device.txt)", "type": "string", "pattern": "^[0-9]+([.][0-9]+)*$"},
-        "legacy": {"description": "Runs on stock Symbian OS 9.x phones too (not only Phorepoc)", "type": "boolean"},
+        "legacy": {"description": "true: runs on stock Symbian OS 9.x phones too (not only Phorepoc). false: for Phorepoc only, Catalogue hides it on older phones. Without it nothing is known and it is listed everywhere", "type": "boolean"},
         "needs_platsec_hack": {"description": "Installs only on a phone whose platform security is patched",
                                "type": "boolean"},
-        "builtin_on_phorepoc": {"description": "Phorepoc OS provides this itself (it is in the image, which also carries a ROM stub package of the listing's UID): Catalogue hides the listing on Phorepoc devices, and the website still shows it, for the older phones it is for",
+        "builtin_on_phorepoc": {"description": "Phorepoc OS provides this itself (it is in the image, which also carries a ROM stub package of the listing's UID) or has a package of its own for it: Catalogue hides the listing on Phorepoc devices, and the website still shows it, for the older phones it is for",
                                 "type": "boolean"}
       }
     },
