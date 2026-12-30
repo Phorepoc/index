@@ -19,7 +19,7 @@
     "arch": [
       "arm64"
     ],
-    "min_core": "2026.11.21.112556",
+    "min_core": "2026.12.30.072555",
     "boards": [
       "pinephone"
     ]

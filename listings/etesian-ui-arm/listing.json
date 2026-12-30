@@ -19,7 +19,7 @@
     "arch": [
       "arm"
     ],
-    "min_core": "2026.11.21.112556",
+    "min_core": "2026.12.29.092343",
     "boards": [
       "pinephone"
     ]
