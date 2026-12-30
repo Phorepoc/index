@@ -1,0 +1,28 @@
+{
+  "id": "webkit-symbian-x64",
+  "group": "webkit-symbian",
+  "name": "WPE WebKit web engine",
+  "category": "library",
+  "tags": [
+    "browser engine",
+    "web"
+  ],
+  "license": "BSD-2-Clause AND LGPL-2.1-only AND MIT AND Apache-2.0 AND MPL-2.0",
+  "homepage": "https://github.com/Phorepoc/wpewebkit-symbian",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/wpewebkit-symbian",
+    "asset": "^(wpe)?webkit-symbian-x64\\.sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ]
+  },
+  "screenshots": [
+    "screenshot-1.png"
+  ],
+  "featured": true
+}
