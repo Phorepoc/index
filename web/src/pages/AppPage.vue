@@ -28,6 +28,16 @@ const date = (s) => (s ? s.slice(0, 10) : '')
       </div>
     </header>
 
+    <section v-if="item.screenshots.length" class="panel" aria-labelledby="shots">
+      <h2 id="shots">Screenshots</h2>
+      <div class="shots"><img v-for="(s, n) in item.screenshots" :key="s" :src="s" :alt="`${item.name}, screenshot ${n + 1}`" loading="lazy"></div>
+    </section>
+
+    <section v-if="html.trim()" class="panel prose" aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <div class="desc" v-html="html" />
+    </section>
+
     <section class="panel" aria-labelledby="dl">
       <h2 id="dl">Files</h2>
       <ul v-if="downloads.length" class="downloads">
@@ -42,16 +52,6 @@ const date = (s) => (s ? s.slice(0, 10) : '')
       <p v-else class="muted">No approved release is available yet.</p>
       <h3>How to install</h3>
       <p>Copy the <code>.sis</code> file to the device and open it, or install this app from Catalogue on the device.</p>
-    </section>
-
-    <section v-if="item.screenshots.length" class="panel" aria-labelledby="shots">
-      <h2 id="shots">Screenshots</h2>
-      <div class="shots"><img v-for="(s, n) in item.screenshots" :key="s" :src="s" :alt="`${item.name}, screenshot ${n + 1}`" loading="lazy"></div>
-    </section>
-
-    <section v-if="html.trim()" class="panel prose" aria-labelledby="about">
-      <h2 id="about">About</h2>
-      <div class="desc" v-html="html" />
     </section>
 
     <section class="panel" aria-labelledby="det">
