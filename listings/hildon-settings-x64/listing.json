@@ -1,0 +1,33 @@
+{
+  "id": "hildon-settings-x64",
+  "group": "hildon-settings",
+  "name": "Hildon settings",
+  "category": "app",
+  "tags": [
+    "system"
+  ],
+  "license": "BSD-2-Clause AND LGPL-2.1-only",
+  "homepage": "https://github.com/Phorepoc/hildon-ui",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/hildon-ui",
+    "asset": "^hildon-settings-x64[.]sis$",
+    "text": "catalogue/settings"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ],
+    "min_core": "2026.12.28.195552"
+  },
+  "requires": [
+    "hildon-ui-x64"
+  ],
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png"
+  ],
+  "featured": true
+}

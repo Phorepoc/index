@@ -1,0 +1,31 @@
+{
+  "id": "hildon-status-widget-x64",
+  "group": "hildon-status-widget",
+  "name": "Hildon status widget",
+  "category": "app",
+  "tags": [
+    "system"
+  ],
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/Phorepoc/hildon-ui",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/hildon-ui",
+    "asset": "^hildon-status-widget-x64[.]sis$",
+    "text": "catalogue/status"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ],
+    "min_core": "2026.12.28.195552"
+  },
+  "requires": [
+    "hildon-ui-x64"
+  ],
+  "screenshots": [
+    "screenshot-1.png"
+  ]
+}

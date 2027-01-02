@@ -1,0 +1,32 @@
+{
+  "id": "hildon-clock-widget-x64",
+  "group": "hildon-clock-widget",
+  "name": "Hildon clock widget",
+  "category": "app",
+  "tags": [
+    "productivity"
+  ],
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/Phorepoc/hildon-ui",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/hildon-ui",
+    "asset": "^hildon-clock-widget-x64[.]sis$",
+    "text": "catalogue/clock"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ],
+    "min_core": "2026.12.28.195552"
+  },
+  "requires": [
+    "hildon-ui-x64"
+  ],
+  "screenshots": [
+    "screenshot-1.png"
+  ],
+  "featured": true
+}
