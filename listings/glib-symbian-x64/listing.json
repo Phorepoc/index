@@ -1,0 +1,25 @@
+{
+  "id": "glib-symbian-x64",
+  "group": "glib-symbian",
+  "name": "GLib",
+  "category": "library",
+  "tags": [
+    "library",
+    "developer"
+  ],
+  "license": "BSD-2-Clause AND LGPL-2.1-or-later AND MIT",
+  "homepage": "https://github.com/Phorepoc/glib-symbian",
+  "icon": "icon.png",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/glib-symbian",
+    "asset": "^glib-symbian-x64[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ],
+    "min_core": "2026.12.28.195552"
+  }
+}

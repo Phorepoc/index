@@ -1,0 +1,29 @@
+{
+  "id": "hildon-theme-alpha-x64",
+  "group": "hildon-theme-alpha",
+  "name": "Hildon theme alpha",
+  "category": "system",
+  "tags": [
+    "graphics",
+    "system"
+  ],
+  "license": "GPL-3.0-only AND CC-BY-SA-2.5",
+  "homepage": "https://github.com/Phorepoc/hildon-theme-alpha",
+  "icon": "icon.png",
+  "icon_credit": "The Maemo Leste logo from maemo-leste.github.io, unmodified (scaled).",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/hildon-theme-alpha",
+    "asset": "^hildon-theme-alpha-x64[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x64"
+    ],
+    "min_core": "2026.12.28.195552"
+  },
+  "requires": [
+    "hildon-ui-x64"
+  ]
+}
