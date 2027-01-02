@@ -1,0 +1,37 @@
+{
+  "id": "hildon-desktop-x32",
+  "group": "hildon-desktop",
+  "name": "Hildon desktop",
+  "category": "system",
+  "tags": [
+    "system"
+  ],
+  "license": "GPL-2.0-only AND BSD-2-Clause",
+  "homepage": "https://github.com/Phorepoc/hildon-desktop",
+  "icon": "icon.png",
+  "icon_credit": "The Maemo Leste logo from maemo-leste.github.io, unmodified (scaled).",
+  "source": {
+    "type": "github",
+    "repo": "Phorepoc/hildon-desktop",
+    "asset": "^hildon-desktop-x32[.]sis$"
+  },
+  "releases": "latest",
+  "compatibility": {
+    "arch": [
+      "x32"
+    ],
+    "min_core": "2027.01.02.104236"
+  },
+  "requires": [
+    "glib-symbian-x32",
+    "gtk-symbian-x32",
+    "dbus-symbian-x32",
+    "hildon-ui-x32",
+    "hildon-theme-alpha-x32"
+  ],
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png",
+    "screenshot-3.png"
+  ]
+}

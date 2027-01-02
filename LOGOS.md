@@ -11,7 +11,7 @@ owner's terms; the listing's `icon_credit` repeats the credit next to the icon o
 | `gtk-symbian-x32`, `gtk-symbian-x64` | GTK logo | [gtk.org](https://www.gtk.org/assets/img/logo-gtk-sm.png) | By Andreas Nilsson, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) ([GTK logo page](https://wiki.gnome.org/Projects/GTK/Logo)) |
 | `netsurf-symbian-*` | NetSurf icon | The NetSurf source, [`frontends/gtk/res/netsurf.xpm`](https://github.com/netsurf-browser/netsurf/blob/master/frontends/gtk/res/netsurf.xpm) | Part of NetSurf, GPL-2.0, (c) The NetSurf Developers; the website states no separate logo terms |
 | `codecpack-*` | FFmpeg symbol | The FFmpeg logo ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FFmpeg-Logo.svg), from the [2009 commit](https://ffmpeg.org/pipermail/ffmpeg-cvslog/2009-February/021026.html)); the symbol alone, as ffmpeg.org's own favicon shows it | Public domain (Mans Rullgard); "FFmpeg is a trademark of Fabrice Bellard" ([ffmpeg.org/legal](https://ffmpeg.org/legal.html)) |
-| `hildon-ui-x32`, `hildon-ui-x64`, `hildon-theme-alpha-x32`, `hildon-theme-alpha-x64` | Maemo Leste logo | [maemo-leste.github.io](https://github.com/maemo-leste/maemo-leste.github.io/blob/HEAD/content/images/logo.png) | No terms stated by the project |
+| `hildon-ui-x32`, `hildon-ui-x64`, `hildon-theme-alpha-x32`, `hildon-theme-alpha-x64`, `hildon-desktop-x32`, `hildon-desktop-x64` | Maemo Leste logo | [maemo-leste.github.io](https://github.com/maemo-leste/maemo-leste.github.io/blob/HEAD/content/images/logo.png) | No terms stated by the project |
 
 Not used, and why:
 
